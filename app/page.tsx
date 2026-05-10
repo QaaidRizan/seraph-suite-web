@@ -230,8 +230,10 @@ function HeroSection() {
               style={{ marginTop: "2.25rem" }}
             >
               <a
-                href="mailto:support@seraphcode.com.au"
+                href={demoEmailUrl}
                 className="btn-primary"
+                target="_blank"
+                rel="noreferrer"
               >
                 Request Demo
                 <ArrowIcon />
@@ -975,7 +977,7 @@ function CtaSection() {
 
           <form
             className="cta-form"
-            action="mailto:support@seraphcode.com.au"
+            action={demoEmailUrl}
             method="post"
             encType="text/plain"
             style={{ marginTop: "2rem" }}
@@ -1111,3 +1113,6 @@ function FooterSection() {
 const footerLink = {
   transition: "color 0.2s",
 } as const;
+
+const demoEmailUrl =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=support@seraphcode.com.au&su=Request%20for%20Demo%20-%20Seraph%20Suite&body=Hello%20Seraph%20Suite%20team%2C%0A%0AI%27m%20requesting%20a%20demo.%0A%0AThank%20you.";
