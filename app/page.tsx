@@ -62,6 +62,29 @@ const FactoryIcon = ({ className }: IconProps) => (
   </svg>
 );
 
+const FleetIcon = ({ className }: IconProps) => (
+  <svg viewBox="0 0 24 24" width="22" height="22" className={className} {...iconStroke}>
+    <path d="M3 7h11v8H3z" />
+    <path d="M14 10h3l4 3v2h-7z" />
+    <circle cx="7.5" cy="17.5" r="1.5" />
+    <circle cx="17.5" cy="17.5" r="1.5" />
+    <path d="M6 7V5.5A1.5 1.5 0 0 1 7.5 4h4A1.5 1.5 0 0 1 13 5.5V7" />
+  </svg>
+);
+
+const QrCodeIcon = ({ className }: IconProps) => (
+  <svg viewBox="0 0 24 24" width="22" height="22" className={className} {...iconStroke}>
+    <path d="M4 4h5v5H4z" />
+    <path d="M15 4h5v5h-5z" />
+    <path d="M4 15h5v5H4z" />
+    <path d="M16 15v2" />
+    <path d="M20 15v5h-5" />
+    <path d="M13 13h2v2h-2z" />
+    <path d="M15 17h2" />
+    <path d="M17 13h3" />
+  </svg>
+);
+
 const SparkBrainIcon = ({ className }: IconProps) => (
   <svg viewBox="0 0 24 24" width="22" height="22" className={className} {...iconStroke}>
     <path d="M9 4a3 3 0 0 0-3 3v.5A3.5 3.5 0 0 0 4 11a3 3 0 0 0 1.5 2.6A3 3 0 0 0 8 19a3 3 0 0 0 4-1V4.5A2 2 0 0 0 9 4z" />
@@ -145,6 +168,20 @@ const modules: Module[] = [
       "Gain deep insight into your business with AI-augmented dashboards that surface what matters next.",
     icon: <SparkBrainIcon />,
     variant: "violet",
+  },
+  {
+    num: "08",
+    title: "Fleet Management",
+    description:
+      "Track vehicles and drivers in real time using hardware GPS devices or mobile GPS. Manage routes, trips, maintenance, and field assets from one place.",
+    icon: <FleetIcon />,
+  },
+  {
+    num: "09",
+    title: "Barcode & QR Generation",
+    description:
+      "Generate and scan barcodes/QR codes for products, deliveries, and equipment. Every scan updates inventory and job records automatically - no manual entry.",
+    icon: <QrCodeIcon />,
   },
 ];
 
@@ -787,7 +824,7 @@ function ModuleCardBody({
   return (
     <>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-        <div className={`icon-box${violet ? " violet" : ""}`}>{module.icon}</div>
+        <div className="icon-box">{module.icon}</div>
         <span
           className="badge-text"
           style={{
